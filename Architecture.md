@@ -2,14 +2,15 @@
 
 The design is somewhat flexible at this point, but a few things have emerged as important to have right away, and others that I may tack on later.  Here are the current key features:
 
+
 * 32-bit address bus
 * 16-bit data bus
 * Big endian
-* Variable-width opcodes
-** 16-bit opcode
-** 16-bit opcode w/16-bit relative address
-** 16-bit opcode w/32-bit absolute address
-** 32-bit opcode
+* Variable-width opcodes:
+* * 16-bit opcode
+* * 16-bit opcode w/16-bit relative address
+* * 16-bit opcode w/32-bit absolute address
+* * 32-bit opcode
 
 I considered a stack-based processor for a little while, but decided that I'd start with something traditional, and once I had this sorted out I might try getting a stack system together with a nice forth compiler.  So at the moment, the majority of the opcodes have source and destination as registers, a few that allow operations on local memory, and simple load and store operations.  There are 32 general purpose 16-bit registers.
 
