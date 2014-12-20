@@ -26,7 +26,7 @@ Unlike a few hardcore folks, I'm implementing my design in an FPGA.  I believe i
 Building a CPU isn't enough, you need to define the machine that it lives in.  In addition to several memory flavors I/O, and indicators from the FPGA board, I have attached a PS/2 keyboard, a 32x16 RGB LED matrix, a rotary encoder (with RGB LED indicator and pushbutton), a 16x2 LCD text module, and a SpeakJet phoneme-to-speech chip.  This should give my machine plenty of interesting I/O to work with. My memory map so far looks like this:
 
     Monitor ROM:     ffc00000-ffffffff
-    LED Matrix:      ff400100-ff4013ff
+    LED Matrix:      ff410000-ff4113ff
     Keyboard:        ff400030-ff40003f
     Serial1:         ff400020-ff40002f
     Serial0:         ff400010-ff40001f
