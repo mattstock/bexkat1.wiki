@@ -5,17 +5,10 @@ The design is somewhat flexible at this point, but a few things have emerged as 
 * 32-bit address bus (byte addressable)
 * 16-bit data bus
 * Big endian
-* Variable-width opcodes:
-* 16-bit opcode
-* 16-bit opcode w/16-bit relative address
-* 16-bit opcode w/32-bit absolute address
-* 16-bit opcode w/16-bit immediate value
-* 16-bit opcode w/32-bit immediate value
-* 32-bit opcode
+* Variable-width opcodes, up to 3 words long
+* Addressing modes: inherent, direct, PC indexed, register indexed
 
-I considered a stack-based processor for a little while, but decided that I'd start with something traditional, and once I had this sorted out I might try getting a stack system together with a nice forth compiler.  So at the moment, the majority of the opcodes have source and destination as registers, a few that allow operations on local memory, and simple load and store operations.  There are 32 general purpose 32-bit registers.  Due to the byte addressability within the CPU but the 16-bit memory width, we have a 2-byte alignment that needs to take place for memory fetch and store.  I will likely need to implement 8-bit low/high handling relocations to deal with 8-bit operations.
-
-In the future, I may add additional opcodes for double words and/or floating point operations.  I also have not yet exposed the special registers like the stack pointer, even though call and return opcodes exist.  There are also opportunities to add pipelining and other speed improvements, but it's unlikely I'll go there.  More likely is to add a protected mode of some form to allow support for a real multitasking OS.
+I considered a stack-based processor for a little while, but decided that I'd start with something traditional, and once I had this sorted out I might try getting a stack system together with a nice forth compiler.  So at the moment, the majority of the opcodes have source and destination as registers, a few that allow operations on local memory, and simple load and store operations.  There are 31 general purpose 32-bit registers, with an additional register used for the stack pointer (%31).  My calling convention uses %30 as the frame pointer, and %15 as the return value for function calls.  We have a 2-byte alignment that needs to take place for memory fetch and store.  To support byte-addressable memory (such as the flash memory and SDRAM on the DE1), there is a byte control output that helps to tell these devices if a full word is being changed, and if not, if the high or low byte is in play.
 
 # Implementation
 
@@ -27,10 +20,12 @@ Building a CPU isn't enough, you need to define the machine that it lives in.  I
 
     Monitor ROM:     ffc00000-ffffffff
     LED Matrix:      ff410000-ff4113ff
+    Serial2:         ff400050-ff40005f
+    Panel switches:  ff400040-ff40004f
     Keyboard:        ff400030-ff40003f
     Serial1:         ff400020-ff40002f
     Serial0:         ff400010-ff40001f
-    Encoder:         ff401000-ff40000f
+    Encoder:         ff400000-ff40000f
     Flash:           fe000000-fe3fffff
     SDRAM:           00800000-00ffffff
     SRAM:            00000000-0007ffff       
