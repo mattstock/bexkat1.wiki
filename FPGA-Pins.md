@@ -34,9 +34,15 @@
 * OE: GPIO1[14], C17
 
 ### Serial 1 (SpeakJet)
-* RX: GPIO1[17], C20
 * TX: GPIO1[16], C19
 
 ### Serial 2
 * RX: GPIO0[0], A13
 * TX: GPIO0[1], B13
+
+### SPI interface
+* MISO: GPIO1[0], H12
+* MOSI: GPIO1[1], H13
+* SCLK: GPIO1[2], H14
+* SD Card SS: GPIO1[3], G15
+
