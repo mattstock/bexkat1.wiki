@@ -31,7 +31,7 @@
 * C: GPIO1[12], D15
 * Clock: GPIO1[13], D16
 * STB: GPIO1[15], C18
-* OE: GPIO1[16], C17
+* OE: GPIO1[14], C17
 
 ### Serial 1 (SpeakJet)
 * RX: GPIO1[17], C20
