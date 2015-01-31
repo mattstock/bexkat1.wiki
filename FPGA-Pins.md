@@ -45,4 +45,5 @@
 * MOSI: GPIO1[1], H13
 * SCLK: GPIO1[2], H14
 * SD Card SS: GPIO1[3], G15
+* Ethernet SS: GPIO1[17], C20
 
