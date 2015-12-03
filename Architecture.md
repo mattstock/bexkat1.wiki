@@ -4,11 +4,12 @@ I've gone through a few iterations on the design, both as part of the trial and 
 
 * 32-bit address bus (byte addressable)
 * 32-bit data bus
-* Big endian (actually has unsupported little endian support in both assembler in CPU core)
+* Big endian (actually has little endian support in both GNU utils and CPU core, but I really haven't tested much)
 * 32-bit opcodes, with an optional 32-bit arg
 * Addressing modes: inherent, direct, PC indexed, register indexed
+* Single precision floating point
 
-At the moment, the majority of the opcodes have source and destination as registers and simple load and store operations.  There are 32 general purpose 32-bit registers.  At the moment, %30 is used as the frame pointer, and the stack pointer is handled by special opcodes, and %15 is the return value for function calls.  All arguments are pushed onto the stack, though I may change that to registers eventually.  We have 4-byte alignment that needs to take place for memory fetch and store.  The CPU supports byte addressable memory, and so there are byte enable signals and bytelane flow.
+At the moment, the majority of the opcodes have source and destination as registers and simple load and store operations.  There are 16 general purpose 32-bit registers.  At the moment, %14 is used as the frame pointer, %15 is the stack pointer, and %13 and sometimes %12 are used for return values for function calls.  All arguments are pushed onto the stack, though I may change that to registers eventually.  We have 4-byte alignment that needs to take place for memory fetch and store.  The CPU supports byte addressable memory, and so there are byte enable signals and bytelane flow.
 
 # Implementation
 
@@ -20,18 +21,35 @@ Exception handling is quite primitive at this point.  I have a simple vector blo
 
 ## Protected mode
 
-A protection bit/supervisor mode is defined, with a separate stack pointer.  It is effectively unused at the moment, but once I finish with exceptions I'll return to this.
+A protection bit/supervisor mode is defined, with a separate stack pointer.  It is effectively unused at the moment, but I can build on the stub if I need it.
 
 ## Memory protection
 
-There is no memory protection at the moment.  There is a simple bus controller that does arbitration and hadles the memory map, but that's it.
+There is no memory protection at the moment.  In theory, an external exception from an MMU could do this, but I haven't spent time building out those features yet.
 
 ## Caching and Pipelining
 
-No caching or pipelining at the moment.  The design is still being fleshed out, so adding additional complex behaviors at this time will likely make my head explode.
+No caching or pipelining at the moment.  Soon though.
 
 # Machine
 
-Building a CPU isn't enough, you need to define the machine that it lives in.  In addition to several memory flavors I/O, and indicators from the FPGA board, I have attached a 32x16 RGB LED matrix, a rotary encoder (with RGB LED indicator and pushbutton), a 16x2 LCD text module, and a SpeakJet phoneme-to-speech chip.  This should give my machine plenty of interesting I/O to work with. 
+I currently have IP cores for the following devices:
 
- 
+* SDRAM (used for general purpose memory)
+* SSRAM (used as frame buffer memory)
+* Flash (unused at the moment)
+* Async serial (used for the console, but could add as many as needed)
+* SPI master (several busses)
+** RTC module
+** Micro SD card
+** LCD touchscreen
+** Dual A/D for joystick
+* GPIO (switch and button interfacing)
+* 640x480x256 VGA
+
+On my list to do:
+* PS/2 keyboard (I have the core written, just not integrated)
+* Ethernet PHY that's part of the DE2i-150
+* External MIDI interface (this is really a version of async serial for basic audio out)
+
+I also am building some true custom hardware.  One of my tests of the floating point core was an implementation of a Mandelbrot set renderer.  The algorithm is a classic parallel algorithm however, and should be able to be implemented as a hardware module.  You feed the matrices in, and after a short time, you read out the results.  Should allow for a very fast block rendering method.  On my list.
